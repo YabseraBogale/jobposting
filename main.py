@@ -8,9 +8,16 @@ try:
     req = get(url)
     if req.status_code == 200:
         parse = BeautifulSoup(req.content, "html.parser")
-        result = parse.find_all("ul", id="places-results")
+        result = parse.find_all(
+            "li",
+        )
         for data in result:
-            print(data.text)
+            link = data.find_all("a")
+            for l in link:
+                print(l["href"])
+
+    else:
+        print("Error with code", req.status_code)
 
 
 except Exception as e:
