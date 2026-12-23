@@ -6,7 +6,12 @@ from requests import get
 url = "https://etcareers.com/s/it-jobs-in-ethiopia"
 try:
     req = get(url)
-    print(req.content)
+    if req.status_code == 200:
+        parse = BeautifulSoup(req.content, "html.parser")
+        result = parse.find_all("ul", id="places-results")
+        for data in result:
+            print(data.text)
+
 
 except Exception as e:
     print(e)
